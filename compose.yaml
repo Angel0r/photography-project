@@ -4,7 +4,7 @@ services:
     environment:
       - CLICKHOUSE_DB=photos
       - CLICKHOUSE_USER=app
-      - CLICKHOUSE_PASSWORD=supersecret
+      - CLICKHOUSE_PASSWORD=${CH_PASSWORD:-supersecret}
       - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
     volumes:
       - ch_data:/var/lib/clickhouse
@@ -43,7 +43,7 @@ services:
       - CH_HOST=clickhouse
       - CH_PORT=8123
       - CH_USER=app
-      - CH_PASSWORD=supersecret
+      - CH_PASSWORD=${CH_PASSWORD:-supersecret}
       - CH_DATABASE=photos
       - MINIO_ENDPOINT=minio:9000
       - MINIO_ROOT_USER=${MINIO_ROOT_USER:-admin}
@@ -67,12 +67,12 @@ services:
       - CH_HOST=clickhouse         # matches service name above
       - CH_PORT=8123
       - CH_USER=app
-      - CH_PASSWORD=supersecret
+      - CH_PASSWORD=${CH_PASSWORD:-supersecret}
       - CH_DATABASE=photos
       - MINIO_ENDPOINT=minio:9000
       - MINIO_ROOT_USER=${MINIO_ROOT_USER:-admin}
       - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-admin12345}
-      - MINIO_BUCKET=photo-thumbs
+      - MINIO_BUCKET=${MINIO_BUCKET:-photo-thumbs}
     volumes:
       - /mnt/unraid/storage/Photos:/photos:ro
     restart: unless-stopped
