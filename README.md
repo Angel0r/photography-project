@@ -84,6 +84,20 @@ NAS share) on the Docker host. The default host path is
    docker compose logs -f ingest
    ```
 
+### Configuration
+
+Variables in `.env.example`:
+
+| Variable | Used for |
+| --- | --- |
+| `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD` | MinIO credentials (also used by the app and ingest services) |
+| `MINIO_BUCKET` | Thumbnail bucket (default `photo-thumbs`, created by the worker if missing) |
+| `CH_HOST`, `CH_PORT`, `CH_USER`, `CH_PASSWORD`, `CH_DATABASE` | ClickHouse connection. `compose.yaml` sets host, port, user and database itself; only `CH_PASSWORD` is taken from `.env` |
+| `UNRAID_USER`, `UNRAID_PASS` | Reserved for an optional CIFS/SMB volume; not used by `compose.yaml` today |
+| `TZ` | Timezone (`Europe/Stockholm` in the example) |
+
+`PHOTOS_ROOT` is fixed to `/photos` inside the containers.
+
 | Service | Purpose | Host port |
 | --- | --- | --- |
 | ClickHouse | Primary catalog database | 8123 (HTTP) |
