@@ -209,8 +209,13 @@ def extract_exif_raster(path: Path):
                         pass
 
                 # GPS
-                gps_tag_id = EXIF_TAGS.get("GPSInfo")
-                gps = get(gps_tag_id)
+                # GPSInfo in the base IFD is an int offset; the real dict is in the GPS IFD
+                try:
+                    gps = exif.get_ifd(ExifTags.IFD.GPSInfo)
+                except Exception:
+                    gps = None
+                if not isinstance(gps, dict):
+                    gps = None
                 if gps:
                     gps_data = {GPSTAGS.get(k, k): v for k, v in gps.items()}
 
